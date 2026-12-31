@@ -9,9 +9,10 @@ input,textarea,button{width:100%;font:inherit;border-radius:20px;padding:17px;ma
 button{cursor:pointer;transition:transform .2s}button:active{transform:scale(.95)}.go{border:0;background:#ffb547;color:#2a1238;font-weight:800;box-shadow:0 0 40px #ffb54788}
 .n{font-size:6rem;font-weight:800;color:#ffb547;line-height:1.1}.w{background:#fff4df;color:#2a1238;border-radius:22px;padding:18px;margin:14px 0;overflow-wrap:anywhere}.w button{color:#2a1238;border:0;padding:4px;font-size:.8rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row button{margin:0}a.join{position:relative;display:block;max-width:416px;width:calc(100% - 44px);margin:0 auto 24px;padding:16px;border-radius:20px;background:#1faf54;color:#fff;font-weight:800;text-decoration:none}#toast{position:fixed;left:16px;right:16px;bottom:24px;max-width:420px;margin:auto;padding:16px;border-radius:20px;background:#fff4df;color:#2a1238;opacity:0;pointer-events:none;transition:.4s}#toast.on{opacity:1}</style><canvas id="c"></canvas><main id="m"></main><a class="join" id="join" target="_blank" rel="noopener" href="https://whatsapp.com/channel/0029Vb9dJNT2phHFyltrBF10"></a><div id="toast" role="status"></div>
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row button{margin:0}a.join{position:relative;display:block;max-width:416px;width:calc(100% - 44px);margin:0 auto 24px;padding:16px;border-radius:20px;background:#1faf54;color:#fff;font-weight:800;text-decoration:none}#toast{position:fixed;left:16px;right:16px;bottom:24px;max-width:420px;margin:auto;padding:16px;border-radius:20px;background:#fff4df;color:#2a1238;opacity:0;pointer-events:none;transition:.4s}#toast.on{opacity:1}#lang{position:absolute;top:14px;right:14px;width:auto;margin:0;padding:8px 16px;z-index:2}</style><canvas id="c"></canvas><button id="lang"></button><main id="m"></main><a class="join" id="join" target="_blank" rel="noopener" href="https://whatsapp.com/channel/0029Vb9dJNT2phHFyltrBF10"></a><div id="toast" role="status"></div>
 <script>
-const F=navigator.language.startsWith('fr'),t=(e,f)=>F?f:e,m=document.getElementById('m');
+let lang;try{lang=localStorage.lang}catch(e){}
+const F=(lang||navigator.language).startsWith('fr'),t=(e,f)=>F?f:e,m=document.getElementById('m');
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;m.append(e);return e};
 const button=(x,fn,cls)=>{const b=el('button',x,cls);b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){alert(t('That did not work. Try again.','Échec. Réessayez.'))}b.disabled=false};return b};
 const api=async d=>{const r=await fetch('/api/sky',{method:'POST',body:JSON.stringify(d)});if(!r.ok)throw 1;return r.json()};
@@ -24,6 +25,8 @@ document.getElementById('join').textContent=t('Follow our WhatsApp channel for w
 let hide;function say(x){const d=document.getElementById('toast');d.textContent=x;d.className='on';clearTimeout(hide);hide=setTimeout(()=>d.className='',3500)}
 const luck=[['Money finds you in 2027 💰','L’argent vous trouve en 2027 💰'],['Someone is thinking about you 👀','Quelqu’un pense à vous 👀'],['A big yes is coming ✨','Un grand oui arrive ✨'],['Your glow-up has started 🔥','Votre transformation commence 🔥'],['New friends, new doors 🚪','Nouveaux amis, nouvelles portes 🚪']];
 addEventListener('click',e=>{if(e.target.closest('button,input,textarea,a,.w'))return;const l=L.find(l=>Math.hypot(l.x*innerWidth-e.clientX,l.y*innerHeight-e.clientY)<45);if(l){l.y=1.1;say(luck[Math.random()*5|0][F?1:0]);boom()}});
+document.documentElement.lang=F?'fr':'en';const lb=document.getElementById('lang');lb.textContent=F?'English':'Français';
+lb.onclick=()=>{try{localStorage.lang=F?'en':'fr';location.reload()}catch(e){}};
 const clear=()=>m.textContent='';
 function start(){clear();el('h1',t('What do they wish you for 2027?','Que vous souhaitent-ils pour 2027 ?'));el('p',t('Friends send secret lanterns. They open at midnight.','Vos amis envoient des lanternes secrètes. Elles s’ouvrent à minuit.'));
 const i=el('input');i.placeholder=t('Your nickname','Votre surnom');i.maxLength=20;
@@ -53,3 +56,4 @@ g.shadowBlur=0;S=S.filter(p=>p.l-->0);for(const p of S){p.x+=p.a;p.y+=p.b;p.b+=.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(frame)}
 requestAnimationFrame(frame);route();
 </script>
+
