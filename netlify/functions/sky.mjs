@@ -14,6 +14,7 @@ export default async req=>{
   if(!text||/https?:|www\.|\d{7,}/i.test(text)||blobs.length>=60)return out({},400);
   await store.setJSON(`w/${b.id}/${crypto.randomUUID()}`,{text});return out({ok:1})}
  if(b.key!==box.key)return out({name:box.name});
+ if(b.a==='name'){const name=clean(b.name,20);if(!name)return out({},400);await store.setJSON('box/'+b.id,{...box,name});return out({ok:1})}
  if(b.a==='del'){const k=String(b.k);if(k.startsWith('w/'+b.id+'/'))await store.delete(k);return out({ok:1})}
  const open=Date.now()>=box.open;
  const wishes=open?await Promise.all(blobs.map(async x=>({k:x.key,...await store.get(x.key,{type:'json'})}))):[];
