@@ -39,6 +39,7 @@ else d.wishes.forEach(w=>{const c=el('div',w.text,'w'),b=document.createElement(
 el('h2',t('Get more lanterns','Plus de lanternes'));social(location.origin+'/#to='+id,t('Send me a secret wish for 2027 🏮 I can only read it at midnight.','Envoie-moi un vœu secret pour 2027 🏮 Je ne pourrai le lire qu’à minuit.'));
 el('p',t('While you wait, tap a floating lantern 🏮','En attendant, touchez une lanterne 🏮'));
 button(t('Refresh','Actualiser'),()=>mine(id,key));if(!get())try{localStorage.sky=JSON.stringify({id,key})}catch(e){}
+button(t('Change my name ✏️','Modifier mon nom ✏️'),async()=>{const name=(prompt(t('Your new name','Votre nouveau nom'),d.name)||'').trim();if(!name)return;await api({a:'name',id,key,name});await mine(id,key)});
 button(t('Copy my private link','Copier mon lien privé'),async()=>{const u=location.origin+'/#me='+id+'.'+key;try{await navigator.clipboard.writeText(u);say(t('Copied. Keep it for yourself.','Copié. Gardez-le pour vous.'))}catch(e){prompt('',u)}});
 el('p',t('Use your private link to see your lanterns in another browser. Never share it.','Ce lien privé ouvre vos lanternes dans un autre navigateur. Ne le partagez jamais.'))}
 const sent=()=>{try{return JSON.parse(localStorage.sent)||[]}catch(e){return []}};
