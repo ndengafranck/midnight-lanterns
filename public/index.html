@@ -52,7 +52,7 @@ el('h1',t('Send '+d.name+' a lantern','Envoyez une lanterne à '+d.name));
 const x=el('textarea');x.maxLength=140;x.rows=4;x.placeholder=t('Your wish, secret or kind truth…','Votre vœu, secret ou mot doux…');
 button(t('Release it 🏮','La laisser s’envoler 🏮'),async()=>{await api({a:'send',id,text:x.value});try{localStorage.sent=JSON.stringify([...new Set([...sent(),id])])}catch(e){}
 boom();clear();el('h1',t('It’s in their sky ✨','Elle est dans son ciel ✨'));goMine()},'go');
-el('p',t('Your name is not shown. Be kind.','Votre nom n’apparaît pas. Soyez bienveillant.'));if(get())button(t('See my lanterns','Voir mes lanternes'),()=>{location.hash=''})}
+el('p',t('Your name is not shown. The site admin can read wishes for safety. Be kind.','Votre nom n’apparaît pas. L’administrateur du site peut lire les vœux pour la sécurité. Soyez bienveillant.'));if(get())button(t('See my lanterns','Voir mes lanternes'),()=>{location.hash=''})}
 function route(){clearInterval(timer);const h=location.hash.slice(1),[k,v]=h.split('=');const s=get();
 const p=k==='to'?send(v):k==='me'?mine(...v.split('.')):s?mine(s.id,s.key):start();Promise.resolve(p).catch(()=>{clear();el('h1',t('This sky could not load','Ce ciel ne s’est pas chargé'));button(t('Try again','Réessayer'),route,'go')})}
 onhashchange=route;
