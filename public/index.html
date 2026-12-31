@@ -38,11 +38,20 @@ if(Date.now()<d.open){const c=el('h2');const tick=()=>{let s=Math.max(0,(d.open-
 else d.wishes.forEach(w=>{const c=el('div',w.text,'w'),b=document.createElement('button');b.textContent=t('Delete','Supprimer');b.onclick=async()=>{await api({a:'del',id,key,k:w.k});c.remove()};c.append(b);boom()});
 el('h2',t('Get more lanterns','Plus de lanternes'));social(location.origin+'/#to='+id,t('Send me a secret wish for 2027 🏮 I can only read it at midnight.','Envoie-moi un vœu secret pour 2027 🏮 Je ne pourrai le lire qu’à minuit.'));
 el('p',t('While you wait, tap a floating lantern 🏮','En attendant, touchez une lanterne 🏮'));
-button(t('Refresh','Actualiser'),()=>mine(id,key));el('p',t('Keep this page link private. It is your key.','Gardez le lien de cette page secret. C’est votre clé.'))}
-async function send(id){const d=await api({id});clear();el('h1',t('Send '+d.name+' a lantern','Envoyez une lanterne à '+d.name));
+button(t('Refresh','Actualiser'),()=>mine(id,key));if(!get())try{localStorage.sky=JSON.stringify({id,key})}catch(e){}
+button(t('Copy my private link','Copier mon lien privé'),async()=>{const u=location.origin+'/#me='+id+'.'+key;try{await navigator.clipboard.writeText(u);say(t('Copied. Keep it for yourself.','Copié. Gardez-le pour vous.'))}catch(e){prompt('',u)}});
+el('p',t('Use your private link to see your lanterns in another browser. Never share it.','Ce lien privé ouvre vos lanternes dans un autre navigateur. Ne le partagez jamais.'))}
+const sent=()=>{try{return JSON.parse(localStorage.sent)||[]}catch(e){return []}};
+const goMine=()=>button(get()?t('See my lanterns 🏮','Voir mes lanternes 🏮'):t('Create my own lantern 🏮','Créer ma lanterne 🏮'),()=>{location.hash=''},'go');
+async function send(id,again){if(get()?.id===id){location.hash='';return}
+const d=await api({id});clear();
+if(!again&&sent().includes(id)){el('h1',t('You already sent '+d.name+' a lantern','Vous avez déjà envoyé une lanterne à '+d.name));el('p',t('Do you want to send a new one?','Voulez-vous en envoyer une autre ?'));
+button(t('Yes, send another','Oui, envoyer une autre'),()=>send(id,true),'go');button(t('No, continue','Non, continuer'),()=>{location.hash=''});return}
+el('h1',t('Send '+d.name+' a lantern','Envoyez une lanterne à '+d.name));
 const x=el('textarea');x.maxLength=140;x.rows=4;x.placeholder=t('Your wish, secret or kind truth…','Votre vœu, secret ou mot doux…');
-button(t('Release it 🏮','La laisser s’envoler 🏮'),async()=>{await api({a:'send',id,text:x.value});boom();clear();el('h1',t('It’s in their sky ✨','Elle est dans son ciel ✨'));el('p',t('Now, who has a wish for you?','Et vous, qui a un vœu pour vous ?'));button(t('Get my own lanterns','Recevoir mes lanternes'),()=>{location.hash='';route()},'go')},'go');
-el('p',t('Your name is not shown. Be kind.','Votre nom n’apparaît pas. Soyez bienveillant.'))}
+button(t('Release it 🏮','La laisser s’envoler 🏮'),async()=>{await api({a:'send',id,text:x.value});try{localStorage.sent=JSON.stringify([...new Set([...sent(),id])])}catch(e){}
+boom();clear();el('h1',t('It’s in their sky ✨','Elle est dans son ciel ✨'));goMine()},'go');
+el('p',t('Your name is not shown. Be kind.','Votre nom n’apparaît pas. Soyez bienveillant.'));if(get())button(t('See my lanterns','Voir mes lanternes'),()=>{location.hash=''})}
 function route(){clearInterval(timer);const h=location.hash.slice(1),[k,v]=h.split('=');const s=get();
 const p=k==='to'?send(v):k==='me'?mine(...v.split('.')):s?mine(s.id,s.key):start();Promise.resolve(p).catch(()=>{clear();el('h1',t('This sky could not load','Ce ciel ne s’est pas chargé'));button(t('Try again','Réessayer'),route,'go')})}
 onhashchange=route;
@@ -56,4 +65,3 @@ g.shadowBlur=0;S=S.filter(p=>p.l-->0);for(const p of S){p.x+=p.a;p.y+=p.b;p.b+=.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(frame)}
 requestAnimationFrame(frame);route();
 </script>
-
